@@ -47,10 +47,12 @@ public class HomeFragment extends Fragment {
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
+        //initializes binding
         final TextView textView = binding.textHome;
         homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
 
-
+        // uses binding find button
+        // set buttons to emojis
         binding.button.setText(happyEmoji.getStrEmoji());
         binding.button2.setText(laughingEmoji.getStrEmoji());
         binding.button3.setText(inLoveEmoji.getStrEmoji());
@@ -61,9 +63,11 @@ public class HomeFragment extends Fragment {
         binding.button8.setText(disgustedEmoji.getStrEmoji());
         binding.button9.setText(sadEmoji.getStrEmoji());
 
+
+        //  Used require activity, prevents null pointers exceptions
         MainActivity activity = (MainActivity) requireActivity();
 
-
+        // Set onclick listeners for all the buttons
         binding.button.setOnClickListener(v -> activity.addEntry(happyEmoji));
         binding.button2.setOnClickListener(v -> activity.addEntry(laughingEmoji));
         binding.button3.setOnClickListener(v -> activity.addEntry(inLoveEmoji));

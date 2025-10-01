@@ -29,46 +29,44 @@ public class NotificationsFragment extends Fragment {
 
 
     @RequiresApi(api = Build.VERSION_CODES.O)
+    // Sets up the view and loads the data
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
+        // Standard view binding setup
         NotificationsViewModel notificationsViewModel =
                 new ViewModelProvider(this).get(NotificationsViewModel.class);
-
         binding = FragmentNotificationsBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
+        // Get data from the main activity
         MainActivity activity = (MainActivity) requireActivity();
-
         ArrayList<Entry> logs = activity.getLogs();
+        Summary summary = activity.getSummary();
 
-
+        // Format logs and create the list adapter
         ArrayList<String> displayLogs = new ArrayList<>();
         for (Entry entry : logs) {
             String tempEmoji = entry.getEmoji();
             displayLogs.add(tempEmoji + " at " + entry.getFormattedTime());
         }
-
         logsAdapter = new ArrayAdapter<>(
                 requireContext(),
                 android.R.layout.simple_list_item_1,
                 displayLogs
         );
 
-
-
-
-        Summary summary = activity.getSummary();
+        // Format the summary and create its list adapter
         ArrayList<String> displaySummary = new ArrayList<>();
-
         for (summaryContainer sumContainer : summary.getArray()) {
             displaySummary.add(sumContainer.getEmoji() + " = " + sumContainer.getCount() + " on " + sumContainer.getDateTime());
         }
-
         ArrayAdapter<String> summaryAdapter = new ArrayAdapter<>(
                 requireContext(),
                 android.R.layout.simple_list_item_1,
                 displaySummary
         );
+
+        // Attach the adapters to the ListViews
         binding.logsListView.setAdapter(logsAdapter);
         binding.summaryListView.setAdapter(summaryAdapter);
 
@@ -81,6 +79,7 @@ public class NotificationsFragment extends Fragment {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        // Clean up binding to prevent leaks
         binding = null;
     }
 }
