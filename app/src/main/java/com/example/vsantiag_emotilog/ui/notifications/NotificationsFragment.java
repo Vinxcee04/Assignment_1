@@ -61,7 +61,7 @@ public class NotificationsFragment extends Fragment {
         ArrayList<String> displaySummary = new ArrayList<>();
 
         for (summaryContainer sumContainer : summary.getArray()) {
-            displaySummary.add(sumContainer.getEmoji() + " = " + sumContainer.getCount());
+            displaySummary.add(sumContainer.getEmoji() + " = " + sumContainer.getCount() + " on " + sumContainer.getDateTime());
         }
 
         ArrayAdapter<String> summaryAdapter = new ArrayAdapter<>(

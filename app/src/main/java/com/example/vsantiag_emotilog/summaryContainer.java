@@ -5,13 +5,17 @@ import android.os.Build;
 import androidx.annotation.RequiresApi;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
+@RequiresApi(api = Build.VERSION_CODES.O)
 public class summaryContainer{
     String emoji;
     int count;
     private LocalDateTime dateTime;
 
-    @RequiresApi(api = Build.VERSION_CODES.O)
+    private DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE, MMMM d, yyyy");
+
+
     public summaryContainer(){
         this.count = 1;
         this.dateTime = LocalDateTime.now();
@@ -34,8 +38,9 @@ public class summaryContainer{
         return count;
     }
 
-    public LocalDateTime getDateTime() {
-        return dateTime;
+    public String getDateTime() {
+
+        return dateTime.format(formatter);
     }
 
     public void setDateTime(LocalDateTime dateTime) {
